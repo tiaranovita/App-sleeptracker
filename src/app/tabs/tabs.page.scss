@@ -1,0 +1,32 @@
+/* Memastikan router outlet tidak menutupi tombol di halaman home */
+
+/* Pastikan tab bar (menu Home, Grafik, Pengaturan) tetap di bawah */
+ion-tab-bar {
+  position: relative;
+  z-index: 1000; // Cukup tinggi untuk di atas background, tapi jangan sampai menutupi modal
+  border-top: 1px solid #e1f5e1;
+  --background: #ffffff;
+}
+
+:host {
+  ion-router-outlet {
+    pointer-events: none !important;
+  }
+
+  ion-router-outlet > * {
+    pointer-events: auto !important;
+  }
+}
+
+:host {
+    ion-tab-bar {
+    --background: #0B0F2F;
+    --color: #A78BFA;
+    --color-selected: #FACC15; /* tetap kuning biar kontras */
+    }
+
+  ion-tab-button {
+    --color: #e5e7eb;
+    --color-selected: #facc15;
+  }
+}

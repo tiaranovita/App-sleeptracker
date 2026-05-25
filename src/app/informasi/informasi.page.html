@@ -1,0 +1,67 @@
+<ion-content>
+
+  <!-- HEADER (FULL WIDTH) -->
+  <div class="custom-header">
+    Sleep Tracker
+  </div>
+
+  <!-- WRAPPER (BIAR ADA JARAK) -->
+  <div class="page-content">
+
+    <!-- WHO -->
+    <div class="info-card who">
+      <h2>Standar Tidur Global</h2>
+
+      <p>
+        Menurut <b>World Health Organization (WHO)</b>, orang dewasa disarankan
+        tidur sekitar <b>7–9 jam per malam</b>.
+      </p>
+
+      <a href="https://www.who.int/health-topics/sleep"
+         target="_blank"
+         class="who-link">
+        Lihat info WHO →
+      </a>
+    </div>
+
+    <!-- KEMENKES -->
+    <div class="info-card kemkes">
+      <h2>Rekomendasi Kemenkes RI</h2>
+
+      <p>
+        Kebutuhan tidur usia <b>18–40 tahun</b> sekitar <b>7–8 jam</b>.
+      </p>
+
+      <p>
+        Tidur cukup membantu pemulihan tubuh dan menjaga daya tahan.
+      </p>
+
+      <a href="https://upk.kemkes.go.id/new/lama-waktu-tidur-yang-dibutuhkan-oleh-tubuh"
+         target="_blank"
+         class="kemkes-link">
+        Baca artikel Kemenkes →
+      </a>
+    </div>
+
+    <!-- KATEGORI -->
+    <div class="category-card cukup">
+      <h3>7 - 9 Jam</h3>
+      <p>Kategori: <b>Cukup</b></p>
+    </div>
+
+    <div class="category-card kurang">
+      <h3>Kurang dari 7 Jam</h3>
+      <p>Kategori: <b>Kurang</b></p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="info-footer">
+      <p>Data berdasarkan WHO dan Kementerian Kesehatan RI.</p>
+    </div>
+
+    <ion-button expand="block" class="btn-save" (click)="downloadPDF()">
+      Download PDF
+    </ion-button>
+  </div>
+
+</ion-content>

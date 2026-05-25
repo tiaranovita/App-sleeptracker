@@ -1,0 +1,357 @@
+ion-content {
+  --background: linear-gradient(
+    180deg,
+    #0B0F2F 0%,
+    #141a3a 30%,
+    #312e81 60%,
+    #8a6ede 95%,
+    #b9acf9 100%
+  );
+  color: white;
+}
+
+.custom-header {
+  background: linear-gradient(135deg, #0B0F2F, #7C3AED);
+  color: white;
+
+  padding: 20px 16px 16px;
+  font-size: 18px;
+  font-weight: 700;
+
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+}
+
+.container {
+  background-color: transparent; // Latar belakang hijau pastel agar menyatu
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+
+  z-index: 10 !important; 
+  pointer-events: auto !important; // Pastikan area container bisa menerima sentuhan
+
+}
+
+.status-card {
+  width: 100%;
+  background: transparent; // Menghilangkan kotak putih agar menyatu dengan background
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  margin-bottom: 20px;
+}
+
+.main-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  position: relative;
+
+  // ini background default (akan dioverride oleh ngStyle)
+  background: linear-gradient(
+    135deg,
+    #1e1b4b,
+    #7c3aed
+  );
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+
+  // 🔥 bikin tengahnya putih (biar jadi donut)
+  &::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #0B0F2F, #7C3AED);
+    border-radius: 50%;
+    z-index: 1;
+
+    
+  }
+
+  .emoji {
+    position: relative;
+    z-index: 2;
+    font-size: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+
+  h1 {
+    font-weight: 800;
+    font-size: 2rem;
+    margin: 5px 0;
+  }
+
+  .percentage {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+  }
+
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); // Membagi 3 kolom rata
+  width: 100%;
+  gap: 15px;
+  margin-top: 10px;
+
+  .time-box {
+    text-align: center;
+    ion-icon { font-size: 1.8rem; color: #a78bfa; margin-bottom: 8px; }
+    p { font-size: 0.9rem; color: #ffffff; margin-top: 5px; }
+    
+    // Tampilan angka jam di halaman Home (sekarang hanya display, bukan button)
+    .time-display {
+      background: white;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+  }
+}
+
+// Bagian Riwayat
+.history-section {
+  width: 100%;
+  margin-top: 40px;
+  
+  .section-title {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+  }
+}
+
+.history-section {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+/* CARD */
+.history-card {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+
+  backdrop-filter: blur(10px);
+}
+
+/* KIRI */
+.history-left h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.history-left p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+/* KANAN */
+.history-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.history-right small {
+  font-size: 11px;
+  color: #ffffff;
+}
+
+/* STATUS BADGE */
+.status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  letter-spacing: 0.3px;
+}
+
+/* WARNA STATUS */
+.status.dark-red {
+  background: rgba(220,38,38,0.15);
+  color: #f87171;
+}
+
+.status.orange {
+  background: rgba(249,115,22,0.15);
+  color: #fb923c;
+}
+
+.status.green {
+  background: rgba(34,197,94,0.15);
+  color: #4ade80;
+}
+
+.status.blue {
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+}
+
+/* EMPTY */
+.empty-state {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+// Styling tombol jam di dalam modal agar terlihat jelas
+ion-datetime-button {
+  &::part(native) {
+    background: #ffffff;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #83c285;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+}
+
+// Styling tombol tambah data
+.btn-save {
+  position: relative !important; 
+  z-index: 99999 !important;    
+  pointer-events: auto !important; 
+  
+  margin-top: 30px;
+  width: 100%;
+  --border-radius: 15px;
+  font-weight: bold;
+
+  --background: linear-gradient(135deg, #322bc9, #ae8be9);
+  --color: white;
+
+  --border-radius: 14px;
+  --border-width: 2px;
+  --border-style: solid;
+  --border-color: rgba(255,255,255,0.4);
+
+  font-weight: 600;
+
+  box-shadow: 0 6px 15px rgba(124,58,237,0.4);
+}
+
+ion-modal {
+  --height: auto;
+  --border-radius: 20px;
+  display: block !important;
+  z-index: 9999 !important;
+}
+
+ion-backdrop {
+  opacity: 0.4 !important;
+  visibility: visible !important;
+}
+
+.sleep-form {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.form-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+ion-datetime {
+  width: 100%;
+}
+
+.save-btn {
+  margin-top: 10px;
+  height: 50px;
+  font-weight: bold;
+  --border-radius: 12px;
+}
+
+.history-section {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+
+.main-circle span {
+  font-size: 100px !important;
+  line-height: 1;
+}

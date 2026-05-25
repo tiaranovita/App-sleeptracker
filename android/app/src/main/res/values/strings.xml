@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CalmNight</string>
+    <string name="title_activity_main">CalmNight</string>
+    <string name="package_name">com.tiara.calmnight</string>
+    <string name="custom_url_scheme">com.tiara.calmnight</string>
+</resources>

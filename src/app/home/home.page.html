@@ -1,0 +1,98 @@
+<ion-content class="ion-no-padding">
+  <div class="custom-header">
+    Sleep Tracker
+  </div>
+
+  <div class="container">
+
+    <!-- STATUS -->
+    <div class="status-card">
+      <div 
+        class="main-circle"
+        [ngClass]="progressColor"
+        [ngStyle]="{
+          'background': 'linear-gradient(to bottom, ' 
+            + progressColor + ' ' + progressPercent + '%, #ffffff  ' + progressPercent + '%)'
+        }"
+      >
+
+        <span class="emoji">
+
+          <ng-container *ngIf="statusLabel === 'Buruk'">⚠️</ng-container>
+          <ng-container *ngIf="statusLabel === 'Kurang'">😢</ng-container>
+          <ng-container *ngIf="statusLabel === 'Cukup'">😊</ng-container>
+          <ng-container *ngIf="statusLabel === 'Berlebih'">😴</ng-container>
+
+        </span>
+
+    </div>
+
+      <h1 [ngStyle]="{ color: progressColor }">
+        {{ statusLabel }}
+      </h1>
+
+      <p class="percentage">{{ lastSleepDuration }}h Jam Tidur Terakhir</p>
+
+      <div class="time-grid">
+        <div class="time-box">
+          <ion-icon name="moon-outline"></ion-icon>
+          <div class="time-display">{{ lastSleepStart }}</div>
+          <p>Waktu tidur</p>
+        </div>
+
+        <div class="time-box">
+          <ion-icon name="alarm-outline"></ion-icon>
+          <div class="time-display">{{ lastSleepEnd }}</div>
+          <p>Bangun</p>
+        </div>
+
+        <div class="time-box">
+          <ion-icon name="time-outline"></ion-icon>
+          <div class="time-display"><strong>{{ lastSleepDuration }}h</strong></div>
+          <p>Durasi</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔥 BUTTON BARU -->
+    <ion-button 
+      (click)="handleSleepAction()" 
+      class="btn-save" 
+      expand="block" 
+      mode="ios">
+
+      {{ isSleeping ? 'Saya Bangun' : 'Mulai Tidur' }}
+
+    </ion-button>
+
+    <!-- 🔥 RIWAYAT -->
+    <div class="history-section">
+
+      <h3 class="section-title">Riwayat</h3>
+
+      <div *ngIf="sleepHistory.length === 0" class="empty-state">
+        <p>Belum ada riwayat tidur</p>
+      </div>
+
+      <div class="history-card" *ngFor="let item of getTodayHistory()">
+
+        <div class="history-left">
+          <h2>{{ item.hours }} jam</h2>
+          <p>{{ item.start }} - {{ item.end }}</p>
+        </div>
+
+        <div class="history-right">
+          <span class="status" [ngClass]="item.colorClass">
+            {{ item.label }}
+          </span>
+
+          <small>{{ item.date }}</small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>
